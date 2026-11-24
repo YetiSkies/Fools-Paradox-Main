@@ -1,6 +1,7 @@
 SMODS.Enhancement {
     key = "rose_gold",
     atlas = 'Enhancers',
+    foolspara_metal = true,
     pos = {
         x = 4, 
         y = 1
