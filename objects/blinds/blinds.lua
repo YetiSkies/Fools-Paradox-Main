@@ -1,73 +1,26 @@
-SMODS.Atlas({
-    key = 'foolspara_blinds',
-    path = 'blinds.png',
-    atlas_table = 'ANIMATION_ATLAS',
-    frames = 21,
-    px = 34,
-    py = 34
-})
--- Deal - Small Blind
+
+-- Tiny Blind - Small Blind
 SMODS.Blind({
-    key = 'deal',
-    atlas = 'foolspara_blinds',
-    pos = { y = 0 },
-    boss_colour = HEX('8095F7'),
-    mult = 1.3,
-    dollars = 4,
+    key = 'tiny',
+    atlas = 'foolspara_showdown',
+    pos = { y = 15 },
+    boss_colour = HEX('276e2e'),
+    mult = 0.5,
+    dollars = 2,
+    order = 1,
     small = { min = 1 }
 })
--- Bluff - Small Blind
+-- Large Blind - Big Blind
 SMODS.Blind({
-    key = 'bluff',
-    atlas = 'foolspara_blinds',
-    pos = { y = 1 },
-    boss_colour = HEX('481F01'),
-    mult = 1.4,
-    dollars = 3,
-    small = { min = 1 }
-})
--- Hold'em - Big Blind - slightly higher mult than usual
-SMODS.Blind({
-    key = 'hold_em',
-    atlas = 'foolspara_blinds',
-    pos = { y = 3 },
-    boss_colour = HEX('79305a'),
-    mult = 1.65,
-    dollars = 4,
-    big = { min = 1 }
-})
--- Rummy - Big Blind - Higher Mult and Money than usual
-SMODS.Blind({
-    key = 'rummy',
-    atlas = 'foolspara_blinds',
-    pos = { y = 2 },
-    boss_colour = HEX('620072'),
-    mult = 1.8,
+    key = 'large',
+    atlas = 'foolspara_showdown',
+    pos = { y = 16 },
+    boss_colour = HEX('d03d3d'),
+    mult = 1.75,
     dollars = 5,
-    big = { min = 1 }
+    order = 2,
+    small = { min = 1 }
 })
--- Rummy - Big Blind - Mini-boss Blind
-SMODS.Blind({
-    key = 'blackjack',
-    atlas = 'foolspara_blinds',
-    pos = { y = 4 },
-    boss_colour = HEX('310139'),
-    mult = 2.1,
-    dollars = 6,
-    big = { min = 1 }
-})
-
-local blind_get_type = Blind.get_type
-function Blind:get_type()
-    if self.small then
-        return 'Small'
-    elseif self.big then
-        return 'Big'
-    else
-        return blind_get_type(self)
-    end
-end
-
 --The Line - When discarding add 2 stone cards to Deck- Tested and Working
 SMODS.Blind {
     key = "line",
@@ -626,96 +579,6 @@ SMODS.Blind({
     in_pool = function(self)
         for _, playing_card in ipairs(G.playing_cards or {}) do     
             if playing_card:is_face() then
-                return true
-            end
-        end
-        return false
-    end
-})
-
---Clever Club - 2-9 Are Debuffed - Tested and Working
-SMODS.Blind({
-    key = 'finalclub',
-    atlas = 'foolspara_blinds',
-    pos = { y = 28 },
-    boss = { showdown = true },
-    boss_colour = HEX('620072'),
-    mult = 3,
-    dollars = 10,
-    calculate = function(self, blind, context)
-        if context.debuff_card and (context.debuff_card:get_id() == 2 or context.debuff_card:get_id() == 3 or context.debuff_card:get_id() == 4 or context.debuff_card:get_id() == 5 or context.debuff_card:get_id() == 6 or context.debuff_card:get_id() == 7 or context.debuff_card:get_id() == 8 or context.debuff_card:get_id() == 9) then return { debuff = true } end
-    end
-})
-
---Wicked Wand - Played Hand must contain a 3 of a kind - Tested and Working
-SMODS.Blind({
-    key = 'finalwand',
-    atlas = 'foolspara_blinds',
-    pos = { y = 29 },
-    boss = { showdown = true },
-    boss_colour = HEX('620072'),
-    mult = 3,
-    dollars = 10,
-    debuff_hand = function(self, cards, hand, handname, check)
-        if next(hand["Three of a Kind"]) then
-            return false
-        end
-        G.GAME.blind.triggered = true
-        return true
-    end,
-})
-
---Shining Star - Large Blind, Large Payout - Tested and Working
-SMODS.Blind({
-    key = 'finalstar',
-    atlas = 'foolspara_blinds',
-    pos = { y = 30 },
-    boss = { showdown = true },
-    boss_colour = HEX('620072'),
-    mult = 8,
-    dollars = 16,
-})
-
---Sapphire Spade - Large Blind, 1 in 2 scored cards are destroyed -- working
-SMODS.Blind({
-    key = 'finalspade',
-    atlas = 'foolspara_blinds',
-    pos = { y = 31 },
-    boss = { showdown = true },
-    boss_colour = HEX('620072'),
-    mult = 3.2,
-    dollars = 10,
-    calculate = function(self, blind, context)
-        if
-            context.destroy_card
-            and (context.cardarea == G.play or context.cardarea == "unscored")
-            and not G.GAME.blind.disabled
-            and pseudorandom("sapphirespade") < 0.5
-        then
-            return { remove = true }
-        end
-    end,
-})
-
--- Brilliant Diamond - Jokers Rare and Aboved are Debuffed -- working
-SMODS.Blind({
-    key = 'finaldiamond',
-    atlas = 'foolspara_blinds',
-    pos = { y = 32 },
-    boss = { showdown = true },
-    boss_colour = HEX('620072'),
-    mult = 3,
-    dollars = 10,
-    recalc_debuff = function(self, card, from_blind)
-        if (card.area == G.jokers) and not G.GAME.blind.disabled and not ((card.config.center.rarity == 1) or (card.config.center.rarity == 2)) then
-            return true
-        end
-        return false
-    end,
-    in_pool = function(self)
-        if not G.jokers then return false end
-        for i, j in pairs(G.jokers.cards) do
-            if not ((j.config.center.rarity == 1) or (j.config.center.rarity == 2)) then
                 return true
             end
         end

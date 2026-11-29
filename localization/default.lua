@@ -2,8 +2,33 @@ return {
     descriptions = {
         Back={},
         Blind={
+            bl_foolspara_tiny = {
+                name = "Tiny Blind",
+                text = {
+                 },
+            },
+            bl_foolspara_large = {
+                name = "Large Blind",
+                text = {
+                 },
+            },
             bl_foolspara_deal = {
                 name = "Deal",
+                text = {
+                },
+            },
+            bl_foolspara_play = {
+                name = "Play",
+                text = {
+                },
+            },
+            bl_foolspara_slam = {
+                name = "Slam",
+                text = {
+                },
+            },
+            bl_foolspara_bust = {
+                name = "Bust",
                 text = {
                 },
             },
@@ -12,10 +37,13 @@ return {
                 text = {
                 },
             },
+             bl_foolspara_bridge = {
+                name = "Bridge",
+                text = {},
+            },
             bl_foolspara_hold_em = {
                 name = "Hold'em",
-                text = {
-                },
+                text = {},
             },
             bl_foolspara_rummy = {
                 name = "Rummy",
@@ -23,6 +51,30 @@ return {
             },
             bl_foolspara_blackjack = {
                 name = "Blackjack",
+                text = {},
+            },
+             bl_foolspara_euchre = {
+                name = "Euchre",
+                text = {},
+            },
+             bl_foolspara_bspades = {
+                name = "Spades",
+                text = {},
+            },
+             bl_foolspara_bhearts = {
+                name = "Hearts",
+                text = {},
+            },
+             bl_foolspara_tiles = {
+                name = "Tiles",
+                text = {},
+            },
+             bl_foolspara_bclubs = {
+                name = "Clubs",
+                text = {},
+            },
+             bl_foolspara_wild = {
+                name = "Wild",
                 text = {},
             },
             bl_foolspara_line = {
@@ -158,6 +210,28 @@ return {
                         "Scored cards are Destroyed" },
             },
             bl_foolspara_finaldiamond = {
+                name = "Brillant Diamond",
+                text = { "Jokers Rare and Above",
+                        "are Debuffed" },
+            },
+            bl_foolspara_finalhalberd = {
+                name = "Hoarding Halberd",
+                text = { "Large Blind, Converts all",
+                        "Discards to Hands" },
+            },
+            bl_foolspara_finaleagle = {
+                name = "Emerald Eagle",
+                text = { "Standard Suits",
+                        "Are Debuffed" },
+            },bl_foolspara_finalmoon = {
+                name = "Midnight Moon",
+                text = { "Dark Suits",
+                        "Are Debuffed" },
+            },bl_foolspara_finalpearl = {
+                name = "Shining Pearl",
+                text = { "Light Suits",
+                        "Are Debuffed" },
+            },bl_foolspara_finalwild = {
                 name = "Brillant Diamond",
                 text = { "Rare or Better Jokers",
                         "Are Debuffed" },
@@ -1393,6 +1467,42 @@ return {
                     "{C:chips}+40{} chips",
                 },
             },
+            c_foolspara_gonggong = {
+                name = "Gonggong",
+                text = {
+                   "{S:0.8}({S:0.8,V:1}lvl.#1#{S:0.8}){} Level up",
+                    "{C:attention}Blaze",
+                    "{C:mult}+3{} Mult and",
+                    "{C:chips}+40{} chips",
+                },
+            },
+            c_foolspara_orcus = {
+                name = "Orcus",
+                text = {
+                   "{S:0.8}({S:0.8,V:1}lvl.#1#{S:0.8}){} Level up",
+                    "{C:attention}Straight Blaze",
+                    "{C:mult}+3{} Mult and",
+                    "{C:chips}+40{} chips",
+                },
+            },
+            c_foolspara_salacia = {
+                name = "Salacia",
+                text = {
+                   "{S:0.8}({S:0.8,V:1}lvl.#1#{S:0.8}){} Level up",
+                    "{C:attention}Blaze Flush",
+                    "{C:mult}+3{} Mult and",
+                    "{C:chips}+40{} chips",
+                },
+            },
+            c_foolspara_varuna = {
+                name = "Varuna",
+                text = {
+                   "{S:0.8}({S:0.8,V:1}lvl.#1#{S:0.8}){} Level up",
+                    "{C:attention}Blaze Spectrum",
+                    "{C:mult}+3{} Mult and",
+                    "{C:chips}+40{} chips",
+                },
+            },
             c_foolspara_quaoar = {
                 name = "Quaoar",
                 -- text = {
@@ -1532,6 +1642,30 @@ return {
                         "Three of a Kind"
                 },
             },
+            c_foolspara_dionysus = {
+                name = "Dionysus",
+                text = { "Add 3 Levels to",
+                        "Blaze"
+                },
+            },
+            c_foolspara_rhea = {
+                name = "Rhea",
+                text = { "Add 3 Levels to",
+                        "Straight Blaze"
+                },
+            },
+            c_foolspara_apollo = {
+                name = "Apollo",
+                text = { "Add 3 Levels to",
+                        "Blaze Flush"
+                },
+            },
+            c_foolspara_artemis = {
+                name = "Artemis",
+                text = { "Add 3 Levels to",
+                        "Blaze Spectrum"
+                },
+            },
             c_foolspara_vulcan = {
                 name = "Vulcan",
                 text = { "Level up all Flush Variants"
@@ -1540,6 +1674,11 @@ return {
              c_foolspara_tyche = {
                 name = "Tyche",
                 text = { "Level up all Spectrum Variants"
+                },
+            },
+            c_foolspara_antiearth = {
+                name = "Antichthon",
+                text = { "Level up all Blaze Variants"
                 },
             },
              c_foolspara_theia = {
@@ -1561,6 +1700,11 @@ return {
                 name = "Enyo",
                 text = { "Level up High Card, Pair,",
                         "Two Pair, and Null by 1 "
+                },
+            },
+              c_foolspara_krypton = {
+                name = "Krypton",
+                text = { "Level up All Subhands by 1",
                 },
             },
         },
@@ -1698,3 +1842,4 @@ return {
         v_text={},
     },
 }
+

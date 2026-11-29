@@ -54,7 +54,6 @@ local function load_folder(path)
         end
     end
 end
-
 --joker folder load
 load_folder("objects/jokers/")
 
@@ -149,8 +148,31 @@ if next(SMODS.find_mod("SpectrumFramework")) then
 end
 NFS.load(mod_path .. "objects/poker_hands/light_dark_spectrum.lua")()
 
-assert(SMODS.load_file('objects/suits_n_ranks/wild_buff.lua'))()
+--Blinds
+SMODS.Atlas({
+    key = 'foolspara_showdown',
+    path = 'Mini_n_boss_blinds.png',
+    atlas_table = 'ANIMATION_ATLAS',
+    frames = 21,
+    px = 34,
+    py = 34
+})
+
+SMODS.Atlas({
+    key = 'foolspara_blinds',
+    path = 'blinds.png',
+    atlas_table = 'ANIMATION_ATLAS',
+    frames = 21,
+    px = 34,
+    py = 34
+})
+
 assert(SMODS.load_file("objects/blinds.lua"))()
+assert(SMODS.load_file("objects/blinds/showdown_blinds.lua"))()
+assert(SMODS.load_file("objects/blinds/junior_blinds.lua"))()
+
+
+assert(SMODS.load_file('objects/suits_n_ranks/wild_buff.lua'))()
 assert(SMODS.load_file("objects/planets/theoryplanets.lua"))()
 assert(SMODS.load_file("objects/planets/greekplanets.lua"))()
 assert(SMODS.load_file("objects/boosters.lua"))()
