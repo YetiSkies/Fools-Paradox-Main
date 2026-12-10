@@ -9,7 +9,7 @@ SMODS.Joker {
     eternal_compat = true,
     perishable_compat = true,
     atlas = 'JokersFool',
-    pos = { x = 9, y = 4 },
+    pos = { x = 1, y = 9 },
 
     loc_vars = function(self, info_queue, card)
         local des = G.GAME and G.GAME.foolspara_cards_destroyed or 0

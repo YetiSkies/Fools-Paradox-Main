@@ -152,6 +152,29 @@ SMODS.Blind({
     order = 44,
     big = { min = 2 }
 })
+
+function getRandomWildBlindReqs(blind_amt)
+	if next(SMODS.find_card("j_aij_fall_of_count_chaligny")) then
+		return { number_format(blind_amt) }
+	else
+		local blind_amts = {}
+		local wild_mult = (G.P_BLINDS["bl_foolspara_wild"] or { mult = 2 }).mult
+
+		local base_amt = blind_amt / wild_mult
+
+		for m = 0.12, 2.5, 0.14 do
+			table.insert(blind_amts, number_format(base_amt * m))
+		end
+
+		-- if blind_amt < 1e99 then
+		--     table.insert(blind_amts, number_format(9.9e99))
+		-- end
+		table.insert(blind_amts, number_format(1 / 0)) -- gives naneinf
+
+		return blind_amts
+	end
+end
+
 -- Wild - Big Blind - Mini-boss Blind
 SMODS.Blind({
     key = 'wild',
@@ -161,8 +184,28 @@ SMODS.Blind({
     mult = 2,
     dollars = 6,
     order = 45,
-    big = { min = 2 }
+    big = { min = 3 },
+    set_blind = function(self)
+		if not next(SMODS.find_card("j_aij_fall_of_count_chaligny")) then
+			local add_mult = pseudorandom("wild", 0, 2) + math.floor(100 * pseudorandom("wild")) / 100 -- Randomises an integer part (0-2) and a decimal part (0.00 to 0.99) before adding both together
+			add_mult = add_mult + 0.01 -- Do this so people dont think The Wild is bugged
+            FOOLSPARA.ease_blind_requirement(add_mult, 0, true)
+		end
+	end,
+
+	disable = function()
+		G.GAME.blind.chips = G.GAME.blind.foolspara_original_chips
+		G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
+	end,
+
+	defeat = function(self)
+		local temp = G.GAME.blind and G.GAME.blind.disabled
+		if temp then
+			return
+		end
+	end,
 })
+
 
 
 

@@ -1,4 +1,3 @@
-
 -- Tiny Blind - Small Blind
 SMODS.Blind({
     key = 'tiny',
@@ -19,8 +18,18 @@ SMODS.Blind({
     mult = 1.75,
     dollars = 5,
     order = 2,
-    small = { min = 1 }
+    big = { min = 1 }
 })
+local blind_get_type = Blind.get_type
+function Blind:get_type()
+    if self.small then
+        return 'Small'
+    elseif self.big then
+        return 'Big'
+    else
+        return blind_get_type(self)
+    end
+end
 --The Line - When discarding add 2 stone cards to Deck- Tested and Working
 SMODS.Blind {
     key = "line",

@@ -9,7 +9,7 @@ SMODS.Joker {
     eternal_compat = true,
     perishable_compat = true,
     atlas = 'JokersFool',
-    pos = { x = 5, y = 3 },
+    pos = { x = 0, y = 3 },
 
     loc_vars = function(self, info_queue, card)
         local is_copiable = false

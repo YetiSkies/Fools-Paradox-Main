@@ -39,7 +39,7 @@ SMODS.Blind({
     pos = { y = 19 },
     boss = { showdown = true },
     boss_colour = HEX('53cdcd'),
-    mult = 8,
+    mult = 10,
     dollars = 16,
     order = 28,
 })
@@ -143,7 +143,7 @@ SMODS.Blind	{
     atlas = "foolspara_showdown",
     pos = { y = 26},
     dollars = 10,
-    mult = 5,
+    mult = 8,
     order = 49,
     set_blind = function(self, reset, silent)
         if not reset then
@@ -164,4 +164,78 @@ SMODS.Blind	{
         end
     end,
     discovered = true,
+}
+function getRandomFinalWildBlindReqs(blind_amt)
+	if next(SMODS.find_card("j_aij_fall_of_count_chaligny")) then
+		return { number_format(blind_amt) }
+	else
+		local blind_amts = {}
+		local finalwild_mult = (G.P_BLINDS["bl_foolspara_finalwild"] or { mult = 3 }).mult
+
+		local base_amt = blind_amt / finalwild_mult
+
+		for m = 3.05, 10, 0.14 do
+			table.insert(blind_amts, number_format(base_amt * m))
+		end
+
+		-- if blind_amt < 1e99 then
+		--     table.insert(blind_amts, number_format(9.9e99))
+		-- end
+		table.insert(blind_amts, number_format(1 / 0)) -- gives naneinf
+
+		return blind_amts
+	end
+end
+--Wily Wild - Randomly Large Blind, Large Payout - Tested and Working
+SMODS.Blind({
+    key = 'finalwild',
+    atlas = 'foolspara_showdown',
+    pos = { y = 27 },
+    boss = { showdown = true },
+    boss_colour = HEX('53cdcd'),
+    mult = 3,
+    dollars = 12,
+    order = 28,
+    set_blind = function(self)
+		if not next(SMODS.find_card("j_aij_fall_of_count_chaligny")) then
+			local add_mult = pseudorandom("finalwild", 3, 10) + math.floor(100 * pseudorandom("finalwild")) / 100 -- Randomises an integer part (0-2) and a decimal part (0.00 to 0.99) before adding both together
+			add_mult = add_mult + 0.01 -- Do this so people dont think Wily Wild is bugged
+            FOOLSPARA.ease_blind_requirement(add_mult, 0, true)
+		end
+	end,
+
+	disable = function()
+		G.GAME.blind.chips = G.GAME.blind.foolspara_original_chips
+		G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
+	end,
+
+	defeat = function(self)
+		local temp = G.GAME.blind and G.GAME.blind.disabled
+		if temp then
+			return
+		end
+	end,
+})
+-- Heralding Horn
+SMODS.Blind {
+	key = "finaltrumpet",
+	atlas = 'foolspara_showdown',
+	pos = {y = 22},
+	hidden = true,
+	dollars = 8,
+	mult = 2,
+	boss = {showdown = true},
+	boss_colour = HEX("b9b16b"),
+	set_blind = function(self, blind, context)
+		if not G.GAME.blind.disabled then
+			card_eval_status_text(blind, 'extra', nil, nil, nil, {
+				message = localize('k_foolspara_sfx_magic'),
+				colour = G.GAME.blind.config.blind.boss_colour
+			})
+			
+			G.GAME.FOOLSPARA_blinds_to_reveal = G.GAME.FOOLSPARA_blinds_to_reveal or {}
+			G.GAME.FOOLSPARA_blinds_to_reveal[#G.GAME.FOOLSPARA_blinds_to_reveal + 1] = G.GAME.blind.config.blind.key
+			G.GAME.blind:set_blind(G.P_BLINDS[get_new_boss()])
+		end
+	end,
 }

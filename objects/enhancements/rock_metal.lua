@@ -8,7 +8,6 @@ FOOLSPARA.rockcards = function()
         m_akyrs_brick_card = true,
         m_mf_gemstone = true,
         m_artb_marble = true,
-        m_artb_clay = true
     }
 
     for k, v in pairs(G.P_CENTERS) do

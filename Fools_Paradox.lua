@@ -39,7 +39,12 @@ SMODS.Atlas {
 }
 
 assert(SMODS.load_file('objects/enhancements/penalty.lua'))()
+assert(SMODS.load_file('objects/enhancements/nebula.lua'))()
+assert(SMODS.load_file('objects/enhancements/coal.lua'))()
+assert(SMODS.load_file('objects/enhancements/trump.lua'))()
+assert(SMODS.load_file('objects/enhancements/silver.lua'))()
 assert(SMODS.load_file('objects/enhancements/div.lua'))()
+assert(SMODS.load_file('objects/tarot/virgin.lua'))()
 assert(SMODS.load_file('objects/enhancements/rose_gold.lua'))()
 
 local NFS = require("nativefs")
@@ -167,7 +172,8 @@ SMODS.Atlas({
     py = 34
 })
 
-assert(SMODS.load_file("objects/blinds.lua"))()
+assert(SMODS.load_file("objects/blinds/blindutils.lua"))()
+assert(SMODS.load_file("objects/blinds/blinds.lua"))()
 assert(SMODS.load_file("objects/blinds/showdown_blinds.lua"))()
 assert(SMODS.load_file("objects/blinds/junior_blinds.lua"))()
 

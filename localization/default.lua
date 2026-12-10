@@ -51,11 +51,11 @@ return {
             },
             bl_foolspara_blackjack = {
                 name = "Blackjack",
-                text = {},
+                text = {"Mini-boss Blind"},
             },
              bl_foolspara_euchre = {
                 name = "Euchre",
-                text = {},
+                text = {"Mini-boss Blind"},
             },
              bl_foolspara_bspades = {
                 name = "Spades",
@@ -75,7 +75,8 @@ return {
             },
              bl_foolspara_wild = {
                 name = "Wild",
-                text = {},
+                text = {"Randomly Sized Blind",
+                        "from X0.1 to X2.5"},
             },
             bl_foolspara_line = {
                 name = "The Line",
@@ -233,8 +234,13 @@ return {
                         "Are Debuffed" },
             },bl_foolspara_finalwild = {
                 name = "Brillant Diamond",
-                text = { "Rare or Better Jokers",
-                        "Are Debuffed" },
+                text = { "Randomly Sized Blind",
+                        "from X3 to X10" },
+            },
+             bl_foolspara_finaltrumpet = {
+                name = "Heralding Horn",
+                text = { "Heralds in The",
+                        "The True Showdown Blind"},
             },
         },
         Edition={},
@@ -255,7 +261,35 @@ return {
                 {"{C:blue}X#1#{} Chips",
                 "while this card",
                 "stays in hand"},
-            }
+            },
+            m_foolspara_nebula = {
+                name = "Nebula Card",
+                text = {
+                    "{C:attention}+#1#{} temporary level#2# to",
+                    "played hand"
+                }
+            },
+            m_foolspara_coal = {
+                name = "Coal Card",
+                text = {
+                    "{C:chips}#1#{} Chips {C:mult}#1#{} Mult",
+                    "no rank or suit",
+                },
+            },
+            m_foolspara_silver = {
+                name = "Silver Card",
+                text = {
+                    "{C:money}+#1#{}$ for every",
+					"{C:attention}card{} held in hand"
+                }
+            },
+            m_foolspara_trump = { 
+                name = "Trump Card",
+                text = {
+                    "Can be used",
+                    "as any rank",
+                }
+            },
         },
         Joker = {
             j_foolspara_mimic = {
@@ -1712,6 +1746,22 @@ return {
         Stake={},
         Tag={},
         Tarot={
+            c_foolspara_virgin = {
+                name = "The Virgin",
+                text = {
+                    "Enhances {C:attention}#1#{} selected",
+                    "card into a",
+                    "{C:attention}#2#",
+                },
+            },
+            c_foolspara_crab = {
+                name = "The Crab",
+                text = {
+                    "Decreases rank of",
+                    "up to {C:attention}2{} selected",
+                    "cards by {C:attention}1",
+                },
+            },
             c_foolspara_the_air = {
                 name = "The Air",
                 text = {
